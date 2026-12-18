@@ -1,0 +1,205 @@
+﻿<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Alex Morgan | Personal Profile</title>
+  <script>
+    const root = document.documentElement;
+    const themeKey = 'profile-theme';
+    try {
+      if (localStorage.getItem(themeKey) === 'dark') root.dataset.theme = 'dark';
+    } catch {
+      // Storage may be blocked when opening a local file.
+    }
+  </script>
+  <style>
+    * { box-sizing: border-box }
+
+    :root {
+      --page: #f2f5f9;
+      --card: #ffffff;
+      --ink: #16233c;
+      --muted: #53627a;
+      --line: #e1e7ef;
+      --accent: #304c95;
+      --tint: #edf2ff;
+      --sky: #c6e7ef;
+      --horizon: #879fea;
+      --ridge: #4169bc;
+      --avatar: #233e78;
+      --initials: #ffffff;
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --page: #0c1321;
+      --card: #172235;
+      --ink: #f3f6ff;
+      --muted: #b1bfd6;
+      --line: #304058;
+      --accent: #c2d5ff;
+      --tint: #253859;
+      --sky: #315976;
+      --horizon: #393d81;
+      --ridge: #172455;
+      --avatar: #b8ceff;
+      --initials: #162b53;
+    }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: grid;
+      place-items: center;
+      padding: 1rem;
+      background: var(--page);
+      color: var(--ink);
+      font: 1rem/1.5 "Segoe UI", system-ui, sans-serif;
+    }
+    main {
+      width: min(100%, 26rem);
+      min-width: 0;
+      overflow: hidden;
+      overflow-wrap: anywhere;
+      text-align: center;
+      background: var(--card);
+      border-radius: 1.5rem;
+      box-shadow: 0 1px 3px #1226460d, 0 18px 48px #12264618;
+    }
+    header {
+      position: relative;
+      height: 9rem;
+      background: linear-gradient(125deg, var(--sky), var(--horizon));
+      color: var(--ridge);
+    }
+    header > svg { display: block; width: 100%; height: 100% }
+    button {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      border: 0;
+      border-radius: 50%;
+      background: var(--card);
+      color: var(--ink);
+      cursor: pointer;
+      box-shadow: 0 2px 8px #1022441a;
+    }
+    button:hover { background: var(--tint); color: var(--accent) }
+    button:focus-visible {
+      outline: 3px solid var(--ink);
+      outline-offset: 2px;
+      box-shadow: 0 0 0 6px var(--card);
+    }
+    [data-theme="light"] .sun, [data-theme="dark"] .moon { display: none }
+    .avatar {
+      position: relative;
+      margin: -3.25rem auto 0;
+      width: 6.5rem;
+      aspect-ratio: 1;
+      display: grid;
+      place-items: center;
+      border: 5px solid var(--card);
+      border-radius: 50%;
+      background: var(--avatar);
+      color: var(--initials);
+      font-size: 2rem;
+      font-weight: 600;
+      letter-spacing: -.04em;
+    }
+    h1 {
+      margin: 1rem 1rem .375rem;
+      font-size: clamp(1.625rem, 7vw, 2rem);
+      line-height: 1.2;
+      letter-spacing: -.035em;
+    }
+    p { margin: 0 1rem; color: var(--muted) }
+    section { margin: 1.75rem 7% 2rem; border-top: 1px solid var(--line) }
+    h2 {
+      margin: 1.5rem 0 1rem;
+      font-size: .75rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: .14em;
+    }
+    ul {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: .5rem;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    li {
+      background: var(--tint);
+      color: var(--accent);
+      border-radius: 2rem;
+      padding: .5rem clamp(.625rem, 3vw, 1rem);
+      font-size: .875rem;
+      font-weight: 600;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      body, main, header, button, .avatar, section, p, h2, li {
+        transition: color 160ms, background-color 160ms, border-color 160ms;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <svg viewBox="0 0 416 144" preserveAspectRatio="none" aria-hidden="true">
+        <path fill="currentColor" opacity=".28" d="M0 35 C135 27 209 174 416 48 V144 H0Z"/>
+        <path fill="currentColor" opacity=".55" d="M0 104 C138 148 250 5 416 92 V144 H0Z"/>
+        <path fill="currentColor" opacity=".8" d="M0 74 C150 74 211 190 416 84 V144 H0Z"/>
+        <path fill="none" stroke="white" opacity=".55" d="M0 94 C138 138 250 -5 416 82"/>
+      </svg>
+      <button type="button" id="theme" aria-label="Dark mode" aria-pressed="false">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path class="moon" d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/>
+          <g class="sun">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>
+          </g>
+        </svg>
+      </button>
+    </header>
+    <div class="avatar" aria-hidden="true">AM</div>
+    <h1>Alex Morgan</h1>
+    <p>Front-End Developer</p>
+    <section>
+      <h2>Technical skills</h2>
+      <ul>
+        <li>HTML</li>
+        <li>CSS</li>
+        <li>JavaScript</li>
+      </ul>
+    </section>
+  </main>
+  <script>
+    const button = document.getElementById('theme');
+
+    function updateButton() {
+      const dark = root.dataset.theme === 'dark';
+      button.setAttribute('aria-pressed', String(dark));
+      button.title = dark ? 'Switch to light mode' : 'Switch to dark mode';
+    }
+
+    updateButton();
+    button.addEventListener('click', () => {
+      root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      updateButton();
+      try {
+        localStorage.setItem(themeKey, root.dataset.theme);
+      } catch {
+        // The toggle still works for this visit.
+      }
+    });
+  </script>
+</body>
+</html>
